@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora Pozo Santo</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <main class="page">
+        <section class="calc-card">
+            <header class="calc-header">
+                <div class="brand">
+                    <div class="brand-title">CONDOMINIO POZO SANTO</div>
+                    <div class="brand-subtitle">DESDE ENERO HASTA 31 DE MARZO DEL 2026</div>
+                </div>
+            </header>
+
+            <div class="calc-grid">
+                <!-- Tipo -->
+                <div class="panel">
+                    <div class="panel-title">ELIGE EL TIPO DE LOTE</div>
+                    <div class="toggle">
+                        <button id="btnClasico" class="toggle-btn is-active" type="button">CLÁSICO</button>
+                        <button id="btnPremium" class="toggle-btn" type="button">PREMIUM</button>
+                    </div>
+                    <div class="hint">Selecciona el tipo para ver precios y cuotas exactas.</div>
+                </div>
+
+                <!-- Inicial -->
+                <div class="panel">
+                    <div class="panel-title">INGRESAR CUOTA INICIAL</div>
+                    <label class="field">
+                        <span class="field-prefix">S/</span>
+                        <input id="inInicial" type="number" inputmode="numeric" min="0" step="1" value="5900" />
+                    </label>
+                    <div class="helper">Para esta tabla vigente, la inicial es <b>S/ 5,900</b>.</div>
+                    <div id="msgInicial" class="msg msg-warn" hidden></div>
+                </div>
+
+                <!-- Metraje -->
+                <div class="panel">
+                    <div class="panel-title">INGRESA EL METRAJE</div>
+                    <label class="field">
+                        <select id="selMetraje">
+                            <option value="120">120 m²</option>
+                            <option value="140">140 m²</option>
+                            <option value="200">200 m²</option>
+                        </select>
+                    </label>
+                    <div class="helper">Los valores están precargados según la tabla.</div>
+                </div>
+
+                <!-- Accion -->
+                <div class="panel panel-action">
+                    <button id="btnCalcular" class="btn-calc" type="button">CALCULAR</button>
+                    <div id="msgGeneral" class="msg msg-error" hidden></div>
+                </div>
+            </div>
+
+            <div class="result-wrap">
+                <div class="result-title">VALOR TOTAL DEL LOTE (SEGÚN TABLA)</div>
+
+                <section id="result" class="result" aria-live="polite">
+                    <div class="result-top">
+                        <div class="badge" id="badgeTipo">CLÁSICO</div>
+                        <div class="badge badge-2" id="badgeMetraje">120 m²</div>
+                    </div>
+
+                    <div class="kpis">
+                        <div class="kpi">
+                            <div class="kpi-label">Precio de lista</div>
+                            <div class="kpi-value" id="kpiLista">—</div>
+                        </div>
+                        <div class="kpi">
+                            <div class="kpi-label">Precio contado</div>
+                            <div class="kpi-value kpi-green" id="kpiContado">—</div>
+                        </div>
+                        <div class="kpi">
+                            <div class="kpi-label">Precio total</div>
+                            <div class="kpi-value" id="kpiTotal">—</div>
+                        </div>
+                        <div class="kpi">
+                            <div class="kpi-label">Inicial</div>
+                            <div class="kpi-value" id="kpiInicial">—</div>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="quotes">
+                            <thead>
+                                <tr>
+                                    <th>Plazo</th>
+                                    <th>Cuota normal</th>
+                                    <th>Cuota doble*</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyCuotas">
+                                <!-- JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="note">
+                        <b>*Cuota doble:</b> en los meses de julio y diciembre. (14 cuotas por año)
+                    </div>
+
+                    <div class="highlight">
+                        <div class="highlight-label">PRECIO CONTADO</div>
+                        <div class="highlight-value" id="bigContado">—</div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>
